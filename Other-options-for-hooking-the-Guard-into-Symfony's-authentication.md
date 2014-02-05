@@ -1,6 +1,3 @@
-Other options for hooking the Guard into Symfony's authentication
------------------------------------------------------------------
-
 It is hard to make out which service is intended to do things like registering  
 Disadvantage of replacing the security.authentication.listener.form service is that it only works for
 form-based authentication. Other options where:
