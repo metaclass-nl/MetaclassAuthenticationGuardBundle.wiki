@@ -40,11 +40,11 @@ form-based authentication. Other options where:
    
 7. Replacing the security.exception_listener service. The login handling starts with a security exception
    that is thrown becuase the login route is protected by the firewall, so it will certaily pass here. 
-   The reques is available too, Exceptions form the authentication can be caught and the results 
+   The request is available too, Exceptions form the authentication can be caught and the results 
    inferred from them. But the existing exception handling code is probably very important and not 
    very transparent so maintenance may become a problem. And we still have the problem of obtaining 
    the user name. 
    Furthermore there is a Cookbook page about changing the target path behavior so application 
    developers may want to replace this service too. 
 
-Basically the disadvantage of having to develop different Guard classes for different kinds of authentication may only be solved by options 1 and 2. Maybe a service could be injected that does have access to the current request.
+Basically the disadvantage of having to develop different Guard classes for different kinds of authentication may only be solved by options 1 and 2. Maybe the ip address could be passed from an implementation of option 5, which could also do blocking of aditional paths.
