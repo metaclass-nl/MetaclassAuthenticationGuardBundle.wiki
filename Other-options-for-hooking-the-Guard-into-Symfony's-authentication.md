@@ -38,12 +38,11 @@ form-based authentication. Other options where:
    could be cought from there, but there will certainly be differences depending on the type 
    of Authentication Listener. 
    
-7. Replacing the security.exception_listener service. The login handling starts with a security exception
-   that is thrown becuase the login route is protected by the firewall, so it will certaily pass here. 
-   The request is available too, Exceptions form the authentication can be caught and the results 
-   inferred from them. But the existing exception handling code is probably very important and not 
-   very transparent so maintenance may become a problem. And we still have the problem of obtaining 
-   the user name. 
+7. Replacing the security.exception_listener service. I am not sure if the primary login passes here. 
+   If so, Exceptions from the authentication can be caught and the results 
+   inferred from them. The request is available. But the existing exception handling code is probably 
+   very important and not very transparent so maintenance may become a problem. 
+   And we still have the problem of obtaining the user name. 
    Furthermore there is a Cookbook page about changing the target path behavior so application 
    developers may want to replace this service too. 
 
