@@ -36,6 +36,6 @@ This would require another kind of RequestCounts. A problem is that one should n
 
 > (**Low value systems only - Most medium and all high value systems should not be using passwords, and thus do not possess password reset capabilities)
 
-The priamry authentication path is already covered. The handling of the other paths are is standardized in SF2.3, so this will require custom Guarding components that make calls to the TresholdsGovernor to supply the username and IP address, register failures/abuse and decide about blocking.
+The priamry authentication path is already covered. The handling of the other paths are is standardized in SF2.3, so this will require specialized Guarding components that make calls to the TresholdsGovernor to supply the username and IP address, register failures/abuse and decide about blocking. A specialization of FOSUserBundle could be provided and could also serve as an example for custom Guards.
 
 Quotations are from [https://www.owasp.org/index.php/Guide_to_Authentication](https://www.owasp.org/index.php/Guide_to_Authentication)
