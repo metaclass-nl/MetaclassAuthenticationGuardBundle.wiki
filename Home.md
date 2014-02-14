@@ -26,9 +26,7 @@ These are open for discussion, not just about the how and priority but also the 
   taken into accout, like the number of successfull attempts over a longer duration. 
 
 - Releasing by long term cookies. On a successfull login a long term cookie could be set and
-  stored in the RequestCounts record intstead of the user agent (Choice could be made configurable).
-  This would also help against flooding of the RequestCounts by random user agent strings sent in 
-  brute force attacks.
+  stored in the RequestCounts record. (consider adding indexes too)
 
 - Add (example) Controllers and templates for sending e-mails with urls with release tokens and for processing the resulting release requests.
 
