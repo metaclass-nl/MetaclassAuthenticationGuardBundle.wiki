@@ -1,37 +1,22 @@
-Everything here is open for discussion.
+## Contributing and sharing (the honor)
+Most wanted are your opinions and ideas. Help with the code and docs is welcome but you will propbably be more visible if you develop a bundle/module/library for some other framework on your own github area that reuses the cross framework library that will be here soon.
 
-## Roadmap
-Things i definitely want to do:
+## Roadmap (0.2 Milestone)
+Individual issues have been moved to the [issues tab](https://github.com/metaclass-nl/MetaclassAuthenticationGuardBundle/issues)
 
-1. Create indexes in the database, add the Data definition SQL to the install documentation,
+1. Cross Framework support
 
-2. Make unit tests run also from the command line,
+2. Cross database type and access interface support
 
-3. The user agent in the RequestCount keys will lead to too many records under brute force attacks [1)](#1 "Suggested by Remko Silvis"). Do not use user agent, replace by support for long term cookie token (setting and retrieving the cookie will remain NYI for now)
+3. Performance improvements
 
-4. Releasing for more IP adresses. Currently releasing by username is either for
-  all IP addresses (including those that have misbehaved) or only for a specific IP address and 
-  user agent. This could be extended to other IP addresses that are not blocked by address 
-  and do not have more then the limitPerUserName failures for the user name.
+4. TimeOuts ([OWASP Requirement](https://github.com/metaclass-nl/MetaclassAuthenticationGuardBundle/wiki/Fulfilling-more-OWASP-requirements))
 
-5. Add configurable timeouts after last login ([discussion](https://github.com/metaclass-nl/MetaclassAuthenticationGuardBundle/wiki/Fulfilling-more-OWASP-requirements)).
-
-6. Add a function for clean-up of the RequestCounts table. Records older then the longest of the configured durations are useless and slow down the retrieval. They can be deleted. 
-
-7. Add RequestCountsManagerInterface and Manager to facilitate custom NoSQL storage of RequestCounts [1)](#1 "Suggested by Remko Silvis")
-
-8. Remove Requestcounts entity, limit dependency from Doctrine to DBAL,
-
-9. Make a separate repo on Github with a composer library with those parts that do not require Symfony (primarily the TresholdsGovernor and the RequestCountsRepository class)
-
-10. Add complete api docs
-
-11. Make the database queries independent from Doctrine (use plain SQL, add support for running them on PD directly (? can DBAL QueryBuilder be used with MongoDB? If so, make KISSQueryBuilder for PDO, if not plain SQL is the simpelest solution)
+5. Api docs
 
 ## Ideas 
-These i may do at some point, or others may do them, but it's hard to say if and when.
 
-- Periodically pack the Requestcounts table. If one of the durations is substantially longer then the others, records that are older the the shorter duration ago may be packed into ones with a longer counting duration. 
+These are open for discussion, not just about the how and priority but also the if at all and why. Please add your own ideas too.
 
 - Estimation of credibility. Currently only the number of failed logins per IP address count. 
   This may result in the blocking of adresses that harbour many users. Other measures could be 
@@ -47,6 +32,8 @@ These i may do at some point, or others may do them, but it's hard to say if and
 - Fulfilling more OWASP requirements ([discussion](https://github.com/metaclass-nl/MetaclassAuthenticationGuardBundle/wiki/Fulfilling-more-OWASP-requirements)). 
 
 - Adding more Guard classes for different types of Authentication Listener, or replacing it by other hooks into symfony's authentication ([discussion](https://github.com/metaclass-nl/MetaclassAuthenticationGuardBundle/wiki/Other-options-for-hooking-the-Guard-into-Symfony%27s-authentication))
+
+- Periodically pack the Requestcounts table. If one of the durations is substantially longer then the others, records that are older the the shorter duration ago may be packed into ones with a longer counting duration. 
 
 - Keep track of usage that is a-typical for legitimate application users [2)](#2 "Suggested by Aukje Holtrop"). For example an Exception Listener that tracks and counts routing Exceptions and invalid parameter Exceptions. It could send e-mails to security officers, and/or lock out a user until he/she requests na e-mail for reactivation after password change. IMHO this is out of scope for this bundle.
 
