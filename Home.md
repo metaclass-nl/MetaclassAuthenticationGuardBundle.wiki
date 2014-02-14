@@ -1,10 +1,13 @@
 ## Contributing and sharing (the honor)
-Most wanted are your opinions and ideas. Help with the code and docs is welcome but you will propbably be more visible if you develop a bundle/module/library for some other framework on your own github area that reuses the cross framework library that will be here soon.
+
+<em>Most wanted are your opinions and ideas. </em>. Please hit 'Edit Page' if you have something to say.
+
+Help with the code and docs is welcome but you will propbably be more visible if you develop a bundle/module/library for some other framework on your own github area that reuses the cross framework library (will be here soon).
 
 ## Roadmap (0.2 Milestone)
 Individual issues have been moved to the [issues tab](https://github.com/metaclass-nl/MetaclassAuthenticationGuardBundle/issues)
 
-1. Cross Framework support
+1. Create separate Cross Framework library
 
 2. Cross database type and access interface support
 
