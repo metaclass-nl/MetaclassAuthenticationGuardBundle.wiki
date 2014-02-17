@@ -20,7 +20,7 @@ Shoud this be done for all login from anywhere? Or per ip address? (that is alre
 
 > In general, the threshold governor (see above) should be implemented to prevent any one IP address monopolizing authentication CPU, network, and IO resources. If necessary, such as for compliance with a national security standard, a configurable soft lockout of approximately 15-30 minutes should apply, with an error message stating the reason and when the account will become active again.
 
-This suggests a much shorter setting then currently is the defailt for username lockout.
+The default for username lockout has been adapted (v0.1).
 
 > Ensure any lockout mechanism protects against both same username, many passwords and many usernames and same password attacks. This can only be done using the threshold governor approach as shown above. 
 
