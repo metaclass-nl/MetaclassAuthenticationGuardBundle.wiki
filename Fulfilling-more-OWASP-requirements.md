@@ -26,6 +26,8 @@ The default for username lockout has been adapted (v0.1).
 
 This would require another kind of RequestCounts. A problem is that one should not store unhashed passwords. For password hashing nowadays substantial hash calculation times are required and each hash shoult have a different salt, rendering it useless for lookup without the user name. A solution may be to weaken the hashing requirements but only store passwords from invalid logins for a short time and remove them when the next attempt succeeded, or move them to long term storage but then the password may never be used again. But some users may already be using it, and we can not find them by the password or its weak hash only.
 
+## Paths
+
 > Applications implementing their own authentication systems should consider a threshold governor to prevent the over-use of the following paths:
 
 >- Account registration processes (if any)
