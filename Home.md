@@ -34,6 +34,8 @@ These are open for discussion, not just about the how and priority but also the 
 
 - Adding more Guard classes for different types of Authentication Listener, or replacing it by other hooks into symfony's authentication ([discussion](https://github.com/metaclass-nl/MetaclassAuthenticationGuardBundle/wiki/Other-options-for-hooking-the-Guard-into-Symfony%27s-authentication))
 
+- Look into the [Drupal 7 Login Security module](https://drupal.org/node/595068) to look for ideas and see if its code could be (re)used.
+
 - Support the long term blocking user names. The OWASP Guide suggests a duration of 15-30 minutes if blocking user names at all, but many systems block user accounts after 3 or 5 failed longin attempts for the long term until reactivated explicitly. Currently this bundle allows a long duration to be set, but here is room for improvement:
 
    Issue 4: Support the long term blocking user names. 
