@@ -4,7 +4,7 @@
 
 Help with the code and docs is welcome.
 
-## Roadmap (0.2 Milestone)
+## Roadmap (0.4 Milestone)
 See the [issues tab](https://github.com/metaclass-nl/MetaclassAuthenticationGuardBundle/issues)
 
 ## Ideas 
