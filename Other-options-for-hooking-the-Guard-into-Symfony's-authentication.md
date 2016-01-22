@@ -13,7 +13,7 @@ form-based authentication. Other options where:
    Ldap, but neither would the current solution.
 
 3. Adding an AuthenticationFailureHandler and an AuthenticationSuccessHandler. 
-   Successes and faulures may be registered from here. 
+   Successes and failures may be registered from here. 
    This is not a good place for blocking, because attackers will still get the code executed that 
    retieves the user and checks the password. Timing will then leak the (non)existence of 
    the user, even if the login is blocked later by one of these handlers. 
