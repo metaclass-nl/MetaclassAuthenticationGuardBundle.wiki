@@ -1,38 +1,41 @@
-It is hard to make out which service is intended to do things like registering  
+It is hard to make out which service is intended to do things like registering.  
 Disadvantage of replacing the security.authentication.listener.form service is that it only works for
 form-based authentication. Other options where:
 
 1. Replacing the security.authentication.manager service (AuthenticationProviderManager). 
-  The problem with this is that this service has no access to the request. 
-  Therefore it does not know the IP address of the login request. 
+   One problem with this is that this service has no access to the request. Therefore it does not know 
+   the IP address of the login request. I guess that can be solved (if its service config is not too complex).  
+   I don't think this service is meant to be overridden unless one needs to change the authentication process 
+   as a whole. Need to look into this option though.
    
 2. Replacing the security.authentication.provider.dao (DaoAuthenticationProvider) service. 
    Also has no access to the request. Would probably not work with non-database providers like with one for
    Ldap, but neither would the current solution.
 
-3. Replacing the AuthenticationFailureHandler and the AuthenticationSuccessHandler. 
+3. Adding an AuthenticationFailureHandler and an AuthenticationSuccessHandler. 
+   Successes and faulures may be registered from here. 
    This is not a good place for blocking, because attackers will still get the code executed that 
    retieves the user and checks the password. Timing will then leak the (non)existence of 
    the user, even if the login is blocked later by one of these handlers. 
-   Successes and faulures may be registered from here, but the primary goal of these services 
-   is deciding on where to redirect to after the login has been processed. 
-   Developers may therefore want to replace these services too,
-   and that would then not be compatible with this bundle.  
    
 4. Replacing the UserChecker service. ::checkPreAuth could block attempts before the user is 
-   retrieved and the password ckecked, but once again there is no access to the request. 
+   retrieved and the password checked, but there is no access to the request. 
    And this service too is a likely candidate for application developers to replace, also leading 
    to incompatibilty.
  
 5. Adding a specific kernel event listener for kernel.request events. This seems to be a good 
    option as none of the standard authentication services would have to be replaced, 
-   leaving all options open to the application developer. The request is available as well, 
-   so we know the ip addres. However, the user name would also be in the request, but where depends 
-   on the security.authentication.listener.form option settings, or if a different type of 
-   Authentication Listener is used, like BasicAuthenticationListener, it would depend
-   on the specifics of that type. Furthermore, the login requests are diverted in an early stage,
+   leaving all options open to the application developer, the user bundle and other security services. 
+   The request is available as well, so we know the ip addres. The login requests are diverted in an early stage,
    but that may be solved by setting priority lower then 128 (not tested).
-   Finally we would need some other service to catch and store authentication results. 
+   Finally we could add some other service to catch and store authentication results. 
+   BUT we would like to have the authentication token to get access to the username and possably the password.
+   But \Symfony\Component\Security\Http\Firewall\UsernamePasswordFormAuthenticationListener::attemptAuthentication 
+   creates the token itself, so some other event listener will always be too early of too late. Same for 
+   \Symfony\Component\Security\Http\Firewall\BasicAuthenticationListener::handle and
+   \Symfony\Component\Security\Http\Firewall\SimpleFormAuthenticationListener::attemptAuthentication.
+   An option would be to duplicate the code that creates the token into some small service used by our 
+   specific listener, or in some way make it configurable.
    
 6. Adding a specific kernel event listener for kernel.response events. Maybe login results 
    could be cought from there, but there will certainly be differences depending on the type 
@@ -46,4 +49,4 @@ form-based authentication. Other options where:
    Furthermore there is a Cookbook page about changing the target path behavior so application 
    developers may want to replace this service too. 
 
-Basically the disadvantage of having to develop different Guard classes for different kinds of authentication may only be solved by options 1 and 2. Maybe the ip address could be passed from an implementation of option 5, which could also do blocking of aditional paths.
+Basically the disadvantage of having to develop different Guard classes for different kinds of authentication may only be solved by options 1, 2 and 5. Option 5, which could also do blocking of aditional paths.
